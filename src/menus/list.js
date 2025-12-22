@@ -10,20 +10,23 @@ export async function listTasksMenu() {
         setTimeout(() => mainMenu(), 1000);
         return;
     }
+
     const selected = await select({
         message: "Selecione uma tarefa",
         options: [
-            ...taskManager.toArray().map((name, status) => ({
+            ...taskManager.toArray().map(({name, status}) => ({
                 label: `${taskManager.colorStatus(status)} ${chalk.white.underline(name)}`,
+                
                 value: name
             })),
             { label: "Menu principal", value: "main" }
         ]
     })
-    if (isCancel(selected)|| select === "main") {
+
+    if (isCancel(selected)|| selected === "main") {
         mainMenu()
         return;
     }
 
-    updateTaskMenu(select);
+    updateTaskMenu(selected);
 }

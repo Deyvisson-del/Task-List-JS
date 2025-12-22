@@ -10,7 +10,7 @@ export async function createTaskMenu() {
         })
 
         if (taskManager.tasks.has(name)) {
-            log.error("Já existe uma tarefa com esse !");
+            log.error("Já existe uma tarefa com esse nome!");
         }
 
     } while (taskManager.tasks.has(name))
@@ -23,7 +23,7 @@ export async function createTaskMenu() {
 
     const task = {
         name,
-        status: "em andamento",
+        status: "Em andamento",
         createdAt: new Date().toISOString()
     }
 

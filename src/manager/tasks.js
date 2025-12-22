@@ -1,5 +1,5 @@
-import { existsSync, read, readFileSync, writeFileSync } from "node:fs";
-import path, { parse } from "node:path";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
 import chalk from "chalk";
 
 const filePath = path.join("./tasks.json");
@@ -10,7 +10,6 @@ if (!existsSync(filePath)) {
 
 const data = readFileSync(filePath, { encoding: "utf-8" });
 const parsed = JSON.parse(data);
-
 const tasks = new Map(parsed.map(task => [task.name, task]));
 
 export const taskManager = {
@@ -30,9 +29,9 @@ export const taskManager = {
         switch (status) {
             case "Em andamento": {
                 return chalk.bgHex("#edfd04ff")(`${status}`);
-            } case "concluída": {
+            } case "Concluída": {
                 return chalk.bgGreen(`${status}`);
-            } case "cancelada": {
+            } case "Cancelada": {
                 return chalk.bgRed(`${status}`);
             }
             default:{
@@ -40,5 +39,4 @@ export const taskManager = {
             }
         }
     }
-
 }

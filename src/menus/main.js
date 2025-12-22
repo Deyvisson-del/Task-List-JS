@@ -12,7 +12,6 @@ export async function mainMenu(){
         ]
     })
 
-
     if(isCancel(option))return;
 
     switch(option){
